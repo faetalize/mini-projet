@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .navbar { background-color: #004a99 !important; }
+        .status-up { color: #28a745; font-weight: bold; }
+        .status-down { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">Système de Gestion Hospitalière</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <!-- Patient Section -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">Patients</div>
+                    <div class="card-body">
+                        <form id="patientForm">
+                            <input type="text" id="pNom" class="form-control mb-2" placeholder="Nom" required>
+                            <input type="text" id="pPrenom" class="form-control mb-2" placeholder="Prénom" required>
+                            <input type="date" id="pDate" class="form-control mb-2" required>
+                            <input type="text" id="pContact" class="form-control mb-2" placeholder="Contact" required>
+                            <button type="submit" class="btn btn-sm btn-primary w-100">Créer Patient</button>
+                        </form>
+                        <hr>
+                        <div id="patientList" class="list-group list-group-flush"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointment Section -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white">Rendez-vous</div>
+                    <div class="card-body">
+                        <form id="apptForm">
+                            <input type="number" id="aPid" class="form-control mb-2" placeholder="ID Patient" required>
+                            <input type="text" id="aDoc" class="form-control mb-2" placeholder="Médecin" required>
+                            <input type="datetime-local" id="aDate" class="form-control mb-2" required>
+                            <input type="text" id="aMotif" class="form-control mb-2" placeholder="Motif" required>
+                            <button type="submit" class="btn btn-sm btn-success w-100">Planifier</button>
+                        </form>
+                        <hr>
+                        <div id="apptList" class="list-group list-group-flush"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Record Section -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-info text-white">Dossiers Médicaux</div>
+                    <div class="card-body">
+                        <form id="recordForm">
+                            <input type="number" id="rPid" class="form-control mb-2" placeholder="ID Patient" required>
+                            <textarea id="rNotes" class="form-control mb-2" placeholder="Notes Initiales"></textarea>
+                            <button type="submit" class="btn btn-sm btn-info w-100">Ouvrir Dossier</button>
+                        </form>
+                        <hr>
+                        <div id="recordList" class="list-group list-group-flush"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://localhost:8080/api";
+
+        async function fetchData(endpoint, targetId, formatter) {
+            try {
+                const res = await fetch(`${API_BASE}/${endpoint}`);
+                const data = await res.json();
+                const div = document.getElementById(targetId);
+                div.innerHTML = data.length ? data.map(formatter).join('') : '<small class="text-muted">Aucune donnée</small>';
+            } catch (e) {
+                document.getElementById(targetId).innerHTML = '<small class="text-danger">Erreur de connexion Gateway</small>';
+            }
+        }
+
+        const patientFormatter = p => `
+            <div class="list-group-item p-1">
+                <small><strong>ID: ${p.id}</strong> - ${p.nom} ${p.prenom}</small>
+            </div>`;
+
+        const apptFormatter = a => `
+            <div class="list-group-item p-1">
+                <small>P_ID: ${a.patientId} | ${a.medecin}<br>
+                ${new Date(a.dateRendezVous).toLocaleString('fr-FR')}<br>
+                Statut: <span class="${a.patientVerifie ? 'status-up' : 'status-down'}">${a.patientVerifie ? 'Vérifié' : 'Dégradé'}</span>
+                </small>
+            </div>`;
+
+        const recordFormatter = r => `
+            <div class="list-group-item p-1">
+                <small>Dossier #${r.id} (P:${r.patientId})<br>
+                Notes: ${r.notesInitiales}<br>
+                Diags: ${r.diagnostics.length}</small>
+            </div>`;
+
+        async function refresh() {
+            fetchData('patients', 'patientList', patientFormatter);
+            fetchData('appointments', 'apptList', apptFormatter);
+            fetchData('medical-records', 'recordList', recordFormatter);
+        }
+
+        document.getElementById('patientForm').onsubmit = async (e) => {
+            e.preventDefault();
+            await fetch(`${API_BASE}/patients`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    nom: document.getElementById('pNom').value,
+                    prenom: document.getElementById('pPrenom').value,
+                    dateNaissance: document.getElementById('pDate').value,
+                    contact: document.getElementById('pContact').value
+                })
+            });
+            refresh();
+        };
+
+        document.getElementById('apptForm').onsubmit = async (e) => {
+            e.preventDefault();
+            await fetch(`${API_BASE}/appointments`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    patientId: document.getElementById('aPid').value,
+                    medecin: document.getElementById('aDoc').value,
+                    dateRendezVous: document.getElementById('aDate').value,
+                    motif: document.getElementById('aMotif').value
+                })
+            });
+            refresh();
+        };
+
+        document.getElementById('recordForm').onsubmit = async (e) => {
+            e.preventDefault();
+            await fetch(`${API_BASE}/medical-records`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    patientId: document.getElementById('rPid').value,
+                    notesInitiales: document.getElementById('rNotes').value
+                })
+            });
+            refresh();
+        };
+
+        setInterval(refresh, 3000);
+        refresh();
+    </script>
+</body>
+</html>

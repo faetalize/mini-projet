@@ -1,0 +1,13 @@
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/AppointmentServiceApplication.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/client/PatientGatewayClient.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/controller/AppointmentController.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/dto/AppointmentRequest.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/dto/AppointmentResponse.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/dto/PatientClientResponse.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/dto/PatientSummary.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/entity/Appointment.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/repository/AppointmentRepository.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/service/AppointmentService.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/service/PatientLookupService.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/service/PatientNotFoundException.java
+/home/elu/Source/mini-projet/appointment-service/src/main/java/com/hospital/appointment/service/ResilientPatientGatewayService.java

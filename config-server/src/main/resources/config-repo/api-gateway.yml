@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: patient-service
+          uri: lb://PATIENT-SERVICE
+          predicates:
+            - Path=/api/patients,/api/patients/**
+          filters:
+            - StripPrefix=1
+        - id: appointment-service
+          uri: lb://APPOINTMENT-SERVICE
+          predicates:
+            - Path=/api/appointments,/api/appointments/**
+          filters:
+            - StripPrefix=1
+        - id: medical-record-service
+          uri: lb://MEDICAL-RECORD-SERVICE
+          predicates:
+            - Path=/api/medical-records,/api/medical-records/**
+          filters:
+            - StripPrefix=1
+
+eureka:
+  client:
+    registry-fetch-interval-seconds: 5

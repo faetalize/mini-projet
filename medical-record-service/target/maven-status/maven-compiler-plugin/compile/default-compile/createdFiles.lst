@@ -1,0 +1,16 @@
+com/hospital/medicalrecord/entity/MedicalRecord.class
+com/hospital/medicalrecord/dto/MedicalRecordRequest.class
+com/hospital/medicalrecord/service/MedicalRecordService.class
+com/hospital/medicalrecord/service/PatientNotFoundException.class
+com/hospital/medicalrecord/controller/MedicalRecordController.class
+com/hospital/medicalrecord/repository/MedicalRecordRepository.class
+com/hospital/medicalrecord/service/PatientLookupService.class
+com/hospital/medicalrecord/client/PatientGatewayClient.class
+com/hospital/medicalrecord/dto/PatientSummary.class
+com/hospital/medicalrecord/dto/AddDiagnosticRequest.class
+com/hospital/medicalrecord/dto/MedicalRecordResponse.class
+com/hospital/medicalrecord/MedicalRecordServiceApplication.class
+com/hospital/medicalrecord/dto/DiagnosticResponse.class
+com/hospital/medicalrecord/entity/DiagnosticEntry.class
+com/hospital/medicalrecord/dto/PatientClientResponse.class
+com/hospital/medicalrecord/service/ResilientPatientGatewayService.class

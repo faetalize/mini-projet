@@ -1,0 +1,13 @@
+com/hospital/appointment/client/PatientGatewayClient.class
+com/hospital/appointment/service/PatientNotFoundException.class
+com/hospital/appointment/service/ResilientPatientGatewayService.class
+com/hospital/appointment/entity/Appointment.class
+com/hospital/appointment/repository/AppointmentRepository.class
+com/hospital/appointment/dto/AppointmentRequest.class
+com/hospital/appointment/dto/PatientSummary.class
+com/hospital/appointment/service/PatientLookupService.class
+com/hospital/appointment/service/AppointmentService.class
+com/hospital/appointment/controller/AppointmentController.class
+com/hospital/appointment/dto/AppointmentResponse.class
+com/hospital/appointment/dto/PatientClientResponse.class
+com/hospital/appointment/AppointmentServiceApplication.class

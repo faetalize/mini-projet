@@ -1,0 +1,43 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:appointmentsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+patient-gateway:
+  base-url: http://localhost:8080
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      patientService:
+        sliding-window-type: count_based
+        sliding-window-size: 5
+        minimum-number-of-calls: 3
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 2
+        failure-rate-threshold: 50
+        automatic-transition-from-open-to-half-open-enabled: true
+  retry:
+    instances:
+      patientService:
+        max-attempts: 3
+        wait-duration: 500ms
+  timelimiter:
+    instances:
+      patientService:
+        timeout-duration: 2s

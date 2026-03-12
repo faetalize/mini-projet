@@ -1,0 +1,16 @@
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/MedicalRecordServiceApplication.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/client/PatientGatewayClient.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/controller/MedicalRecordController.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/dto/AddDiagnosticRequest.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/dto/DiagnosticResponse.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/dto/MedicalRecordRequest.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/dto/MedicalRecordResponse.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/dto/PatientClientResponse.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/dto/PatientSummary.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/entity/DiagnosticEntry.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/entity/MedicalRecord.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/repository/MedicalRecordRepository.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/service/MedicalRecordService.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/service/PatientLookupService.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/service/PatientNotFoundException.java
+/home/elu/Source/mini-projet/medical-record-service/src/main/java/com/hospital/medicalrecord/service/ResilientPatientGatewayService.java
